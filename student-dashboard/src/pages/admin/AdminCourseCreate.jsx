@@ -35,7 +35,7 @@ export default function AdminCourseCreate() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/admin/courses/${courseId}`,
+          `/api/admin/courses/${courseId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -72,8 +72,8 @@ export default function AdminCourseCreate() {
       const token = localStorage.getItem("token");
 
       const url = isEditMode
-        ? `http://localhost:5000/api/admin/courses/${courseId}`
-        : "http://localhost:5000/api/admin/courses";
+        ? `/api/admin/courses/${courseId}`
+        : "/api/admin/courses";
 
       const response = await fetch(url, {
         method: isEditMode ? "PUT" : "POST",

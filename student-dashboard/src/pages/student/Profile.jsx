@@ -76,7 +76,7 @@ export default function Profile() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/profile/change-password",
+        "/api/profile/change-password",
         {
           method: "PUT",
           headers: {
@@ -126,7 +126,7 @@ export default function Profile() {
       try {
         const token = localStorage.getItem("token");
 
-        const response = await fetch("http://localhost:5000/api/profile", {
+        const response = await fetch("/api/profile", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -156,7 +156,7 @@ export default function Profile() {
 
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/api/profile", {
+      const response = await fetch("/api/profile", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

@@ -22,7 +22,7 @@ export default function DashboardHome() {
       const token = localStorage.getItem("token");
       try {
         const response = await fetch(
-          "http://localhost:5000/api/student/courses",
+          "/api/student/courses",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -45,7 +45,7 @@ export default function DashboardHome() {
       const token = localStorage.getItem("token");
       try {
         const response = await fetch(
-          "http://localhost:5000/api/student/assessments",
+          "/api/student/assessments",
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -42,7 +42,7 @@ export default function CourseLearning() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/student/assessments/${assessment.id}/start`,
+        `/api/student/assessments/${assessment.id}/start`,
         {
           method: "POST",
           headers: {
@@ -72,7 +72,7 @@ export default function CourseLearning() {
       setCompleting(true);
 
       const response = await fetch(
-        `http://localhost:5000/api/student/courses/${courseId}/lessons/${selectedLesson.id}/complete`,
+        `/api/student/courses/${courseId}/lessons/${selectedLesson.id}/complete`,
         {
           method: "POST",
           headers: {
@@ -133,7 +133,7 @@ export default function CourseLearning() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/student/courses/${courseId}`,
+          `/api/student/courses/${courseId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -151,7 +151,7 @@ export default function CourseLearning() {
         setLessons(data.lessons);
         setSelectedLesson(data.lessons[0] || null);
         const assessmentResponse = await fetch(
-          "http://localhost:5000/api/student/assessments",
+          "/api/student/assessments",
           {
             headers: {
               Authorization: `Bearer ${token}`,

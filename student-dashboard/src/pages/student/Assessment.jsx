@@ -20,7 +20,7 @@ export default function Assessments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/student/assessments/${assessmentId}/start`,
+        `/api/student/assessments/${assessmentId}/start`,
         {
           method: "POST",
           headers: {
@@ -50,7 +50,7 @@ export default function Assessments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/student/assessments/${assessmentId}/result`,
+        `/api/student/assessments/${assessmentId}/result`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -83,7 +83,7 @@ export default function Assessments() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/student/assessments",
+          "/api/student/assessments",
           {
             headers: {
               Authorization: `Bearer ${token}`,

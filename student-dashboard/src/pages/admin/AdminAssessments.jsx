@@ -123,7 +123,7 @@ export default function AdminAssessments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/assessments",
+        "/api/admin/assessments",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -151,7 +151,7 @@ export default function AdminAssessments() {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/api/admin/courses", {
+      const response = await fetch("/api/admin/courses", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -247,8 +247,8 @@ export default function AdminAssessments() {
       };
 
       const url = editingAssessment
-        ? `http://localhost:5000/api/admin/assessments/${editingAssessment.id}`
-        : "http://localhost:5000/api/admin/assessments";
+        ? `/api/admin/assessments/${editingAssessment.id}`
+        : "/api/admin/assessments";
 
       const method = editingAssessment ? "PUT" : "POST";
 
@@ -296,7 +296,7 @@ export default function AdminAssessments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/assessments/${assessmentToDelete.id}`,
+        `/api/admin/assessments/${assessmentToDelete.id}`,
         {
           method: "DELETE",
           headers: {
@@ -335,7 +335,7 @@ export default function AdminAssessments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/assessments/${assessmentId}/questions`,
+        `/api/admin/assessments/${assessmentId}/questions`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -450,10 +450,10 @@ export default function AdminAssessments() {
       let method;
 
       if (editingQuestion) {
-        url = `http://localhost:5000/api/admin/questions/${editingQuestion.id}`;
+        url = `/api/admin/questions/${editingQuestion.id}`;
         method = "PUT";
       } else {
-        url = `http://localhost:5000/api/admin/assessments/${selectedAssessment.id}/questions`;
+        url = `/api/admin/assessments/${selectedAssessment.id}/questions`;
         method = "POST";
       }
 
@@ -501,7 +501,7 @@ export default function AdminAssessments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/questions/${questionToDelete.id}`,
+        `/api/admin/questions/${questionToDelete.id}`,
         {
           method: "DELETE",
           headers: {

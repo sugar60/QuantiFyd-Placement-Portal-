@@ -21,7 +21,7 @@ import {
 import BackButton from "../../components/dashboard/BackButton";
 import { useTheme } from "../../context/ThemeContext";
 
-const API_URL = "http://localhost:5000/api/student/notification-preferences";
+const API_URL = "/api/student/notification-preferences";
 
 const defaultNotifications = {
   studentActivity: true,

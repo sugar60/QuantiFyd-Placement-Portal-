@@ -27,7 +27,7 @@ export default function RecentActivities() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/student/activities",
+          "/api/student/activities",
           {
             headers: {
               Authorization: `Bearer ${token}`,

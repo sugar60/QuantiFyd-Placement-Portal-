@@ -34,9 +34,9 @@ const NOTIFICATION_ICONS = {
   placementUpdates: BriefcaseBusiness,
 };
 
-const API_URL = "http://localhost:5000/api/notifications";
+const API_URL = "/api/notifications";
 const PREFERENCES_API_URL =
-  "http://localhost:5000/api/notification-preferences";
+  "/api/notification-preferences";
 
 const POLLING_INTERVAL = 10000;
 

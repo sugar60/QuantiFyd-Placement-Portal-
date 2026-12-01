@@ -11,7 +11,7 @@ export default function StudentDashboard() {
     const token = localStorage.getItem("token");
 
     try {
-      const response = await fetch("http://localhost:5000/api/streak", {
+      const response = await fetch("/api/streak", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -39,7 +39,7 @@ export default function StudentDashboard() {
 
         try {
           const response = await fetch(
-            "http://localhost:5000/api/streak/complete",
+            "/api/streak/complete",
             {
               method: "POST",
               headers: {
@@ -79,7 +79,7 @@ export default function StudentDashboard() {
       }
 
       try {
-        const response = await fetch("http://localhost:5000/api/profile", {
+        const response = await fetch("/api/profile", {
           headers: {
             Authorization: `Bearer ${token}`,
           },

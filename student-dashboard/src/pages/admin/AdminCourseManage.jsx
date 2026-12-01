@@ -73,8 +73,8 @@ export default function AdminCourseManage() {
       const token = localStorage.getItem("token");
 
       const url = editingLessonId
-        ? `http://localhost:5000/api/admin/courses/${courseId}/lessons/${editingLessonId}`
-        : `http://localhost:5000/api/admin/courses/${courseId}/lessons`;
+        ? `/api/admin/courses/${courseId}/lessons/${editingLessonId}`
+        : `/api/admin/courses/${courseId}/lessons`;
 
       const response = await fetch(url, {
         method: editingLessonId ? "PUT" : "POST",
@@ -147,7 +147,7 @@ export default function AdminCourseManage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/courses/${courseId}/lessons/${lessonId}`,
+        `/api/admin/courses/${courseId}/lessons/${lessonId}`,
         {
           method: "DELETE",
           headers: {
@@ -179,7 +179,7 @@ export default function AdminCourseManage() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/courses/${courseId}`,
+        `/api/admin/courses/${courseId}`,
         {
           method: "DELETE",
           headers: {
@@ -206,7 +206,7 @@ export default function AdminCourseManage() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/admin/courses/${courseId}`,
+          `/api/admin/courses/${courseId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

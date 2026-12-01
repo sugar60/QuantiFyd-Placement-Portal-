@@ -38,7 +38,7 @@ export default function Events() {
       setLoading(true);
       setError("");
 
-      const response = await fetch("http://localhost:5000/api/student/events", {
+      const response = await fetch("/api/student/events", {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -122,7 +122,7 @@ export default function Events() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/student/events/${event.id}`,
+        `/api/student/events/${event.id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -145,7 +145,7 @@ export default function Events() {
     if (!selectedEvent) return;
 
     const isRegistered = Number(selectedEvent.is_registered) === 1;
-    const url = `http://localhost:5000/api/student/events/${selectedEvent.id}/${
+    const url = `/api/student/events/${selectedEvent.id}/${
       isRegistered ? "cancel" : "register"
     }`;
 

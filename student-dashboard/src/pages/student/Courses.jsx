@@ -35,7 +35,7 @@ export default function Courses() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/student/courses",
+          "/api/student/courses",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -65,7 +65,7 @@ export default function Courses() {
       setEnrolling(true);
 
       const response = await fetch(
-        `http://localhost:5000/api/student/courses/${selectedCourse.id}/enroll`,
+        `/api/student/courses/${selectedCourse.id}/enroll`,
         {
           method: "POST",
           headers: {

@@ -81,7 +81,7 @@ export default function Faculty() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/admin/faculty",
+          "/api/admin/faculty",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -143,7 +143,7 @@ export default function Faculty() {
 
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/api/admin/faculty", {
+      const response = await fetch("/api/admin/faculty", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -201,7 +201,7 @@ export default function Faculty() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/faculty/${editingFaculty.id}`,
+        `/api/admin/faculty/${editingFaculty.id}`,
         {
           method: "PUT",
           headers: {
@@ -265,7 +265,7 @@ export default function Faculty() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/faculty/${facultyToDelete.id}`,
+        `/api/admin/faculty/${facultyToDelete.id}`,
         {
           method: "DELETE",
           headers: {

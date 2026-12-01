@@ -39,12 +39,12 @@ export default function FacultyCourseDetails() {
         };
 
         const [courseResponse, studentsResponse] = await Promise.all([
-          fetch(`http://localhost:5000/api/faculty/courses/${courseId}`, {
+          fetch(`/api/faculty/courses/${courseId}`, {
             headers,
             signal: controller.signal,
           }),
           fetch(
-            `http://localhost:5000/api/faculty/courses/${courseId}/students`,
+            `/api/faculty/courses/${courseId}/students`,
             {
               headers,
               signal: controller.signal,

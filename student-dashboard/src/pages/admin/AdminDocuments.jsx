@@ -95,7 +95,7 @@ export default function AdminDocuments() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/admin/documents",
+          "/api/admin/documents",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -135,7 +135,7 @@ export default function AdminDocuments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/documents/${documentId}/file`,
+        `/api/admin/documents/${documentId}/file`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -171,7 +171,7 @@ export default function AdminDocuments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/documents/${document.id}/file`,
+        `/api/admin/documents/${document.id}/file`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -241,7 +241,7 @@ export default function AdminDocuments() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/documents/${selectedDocument.id}/status`,
+        `/api/admin/documents/${selectedDocument.id}/status`,
         {
           method: "PUT",
           headers: {

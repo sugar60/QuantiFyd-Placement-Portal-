@@ -69,7 +69,7 @@ export default function AdminEnrollmentChart() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/admin/student-enrollment-analytics",
+          "/api/admin/student-enrollment-analytics",
           {
             headers: {
               Authorization: `Bearer ${token}`,

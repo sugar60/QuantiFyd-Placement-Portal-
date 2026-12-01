@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "student-dashboard": {
+      "root": "student-dashboard",
+      "framework": "vite"
+    },
+    "student-dashboard-server": {
+      "root": "student-dashboard-server",
+      "framework": "express"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "student-dashboard-server"
+      }
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": {
+        "service": "student-dashboard-server"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "student-dashboard"
+      }
+    }
+  ]
+}

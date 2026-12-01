@@ -19,7 +19,7 @@ export default function PrdmScore() {
       try {
         const token = localStorage.getItem("token");
 
-        const response = await fetch("http://localhost:5000/api/student/prdm", {
+        const response = await fetch("/api/student/prdm", {
           headers: {
             Authorization: `Bearer ${token}`,
           },

@@ -25,7 +25,7 @@ export default function UploadDocuments() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/student/documents",
+          "/api/student/documents",
           {
             headers: {
               Authorization: `Bearer ${token}`,

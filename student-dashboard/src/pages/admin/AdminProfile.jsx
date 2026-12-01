@@ -192,7 +192,7 @@ export default function AdminProfile() {
     try {
       setLoading(true);
 
-      const response = await fetch("http://localhost:5000/api/admin/profile", {
+      const response = await fetch("/api/admin/profile", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -252,7 +252,7 @@ export default function AdminProfile() {
     try {
       setSavingProfile(true);
 
-      const response = await fetch("http://localhost:5000/api/admin/profile", {
+      const response = await fetch("/api/admin/profile", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -373,7 +373,7 @@ export default function AdminProfile() {
       setChangingPassword(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/profile/password",
+        "/api/admin/profile/password",
         {
           method: "PUT",
           headers: {

@@ -101,7 +101,7 @@ export default function AdminEvents() {
     try {
       setLoading(true);
 
-      const response = await fetch("http://localhost:5000/api/admin/events", {
+      const response = await fetch("/api/admin/events", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -198,8 +198,8 @@ export default function AdminEvents() {
       setSaving(true);
 
       const url = editingEvent
-        ? `http://localhost:5000/api/admin/events/${editingEvent.id}`
-        : "http://localhost:5000/api/admin/events";
+        ? `/api/admin/events/${editingEvent.id}`
+        : "/api/admin/events";
 
       const method = editingEvent ? "PUT" : "POST";
 
@@ -249,7 +249,7 @@ export default function AdminEvents() {
       setDeleting(true);
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/events/${selectedEvent.id}`,
+        `/api/admin/events/${selectedEvent.id}`,
         {
           method: "DELETE",
           headers: {
@@ -288,7 +288,7 @@ export default function AdminEvents() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/admin/events/${event.id}/registrations`,
+        `/api/admin/events/${event.id}/registrations`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

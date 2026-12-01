@@ -34,7 +34,7 @@ export default function FacultyHome() {
         const token = localStorage.getItem("token");
 
         // Fetch stats
-        const resStats = await fetch("http://localhost:5000/api/faculty/stats", {
+        const resStats = await fetch("/api/faculty/stats", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const dataStats = await resStats.json();
@@ -43,7 +43,7 @@ export default function FacultyHome() {
         }
 
         // Fetch profile name
-        const resProfile = await fetch("http://localhost:5000/api/profile", {
+        const resProfile = await fetch("/api/profile", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const dataProfile = await resProfile.json();

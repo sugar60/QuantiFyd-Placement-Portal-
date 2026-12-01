@@ -8924,7 +8924,7 @@ app.get(
 
       const formatted = results.map((d) => ({
         ...d,
-        file_url: d.file_path ? `http://localhost:5000/api/faculty/documents/${d.id}/file` : null,
+        file_url: d.file_path ? `/api/faculty/documents/${d.id}/file` : null,
       }));
 
       return res.json({ documents: formatted });
@@ -9028,6 +9028,10 @@ app.put(
   },
 );
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;

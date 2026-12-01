@@ -35,7 +35,7 @@ export default function PlacementHome() {
 
         // Stats
         const resStats = await fetch(
-          "http://localhost:5000/api/placement/stats",
+          "/api/placement/stats",
           {
             headers: { Authorization: `Bearer ${token}` },
           },
@@ -46,7 +46,7 @@ export default function PlacementHome() {
         }
 
         // Profile
-        const resProfile = await fetch("http://localhost:5000/api/profile", {
+        const resProfile = await fetch("/api/profile", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const dataProfile = await resProfile.json();

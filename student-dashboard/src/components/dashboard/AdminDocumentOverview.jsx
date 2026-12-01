@@ -36,7 +36,7 @@ export default function AdminDocumentOverview() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/document-stats",
+        "/api/admin/document-stats",
         {
           headers: {
             Authorization: `Bearer ${token}`,

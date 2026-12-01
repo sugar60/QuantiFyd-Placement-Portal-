@@ -18,7 +18,7 @@ export default function AssessmentResult() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/student/assessments/${assessmentId}/result`,
+          `/api/student/assessments/${assessmentId}/result`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

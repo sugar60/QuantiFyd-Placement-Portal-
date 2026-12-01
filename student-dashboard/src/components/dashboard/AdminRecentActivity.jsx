@@ -65,7 +65,7 @@ export default function AdminRecentActivity() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/admin/recent-activity",
+          "/api/admin/recent-activity",
           {
             headers: {
               Authorization: `Bearer ${token}`,

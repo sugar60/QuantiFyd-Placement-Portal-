@@ -98,7 +98,7 @@ export default function StudentReport() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/admin/student-performance/${studentId}`,
+          `/api/admin/student-performance/${studentId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -69,7 +69,7 @@ function Login() {
     setLoading(true);
     setMessage({ type: "", text: "" });
     try {
-      const response = await fetch("http://localhost:5000/api/login", {
+      const response = await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: username.trim(), password }),
@@ -103,7 +103,7 @@ function Login() {
     setMessage({ type: "", text: "" });
     try {
       const response = await fetch(
-        "http://localhost:5000/api/student/send-otp",
+        "/api/student/send-otp",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -139,7 +139,7 @@ function Login() {
     setMessage({ type: "", text: "" });
     try {
       const response = await fetch(
-        "http://localhost:5000/api/student/verify-otp",
+        "/api/student/verify-otp",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -204,7 +204,7 @@ function Login() {
     setMessage({ type: "", text: "" });
     try {
       const response = await fetch(
-        "http://localhost:5000/api/forgot-password/send-otp",
+        "/api/forgot-password/send-otp",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -241,7 +241,7 @@ function Login() {
     setMessage({ type: "", text: "" });
     try {
       const response = await fetch(
-        "http://localhost:5000/api/forgot-password/verify-otp",
+        "/api/forgot-password/verify-otp",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -287,7 +287,7 @@ function Login() {
     setMessage({ type: "", text: "" });
     try {
       const response = await fetch(
-        "http://localhost:5000/api/forgot-password/reset",
+        "/api/forgot-password/reset",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

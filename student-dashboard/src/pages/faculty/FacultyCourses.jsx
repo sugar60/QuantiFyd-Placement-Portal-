@@ -16,7 +16,7 @@ export default function FacultyCourses() {
     const fetchCourses = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:5000/api/faculty/courses", {
+        const res = await fetch("/api/faculty/courses", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();

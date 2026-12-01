@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = "";
 
 export default function PlacementCredentials() {
   const { theme } = useTheme();
