@@ -572,7 +572,11 @@ app.put(
 // STUDENT DOCUMENT UPLOAD CONFIGURATION
 // ==========================================
 
-const DOCUMENT_UPLOAD_DIR = path.join(__dirname, "uploads", "documents");
+const os = require("os");
+const UPLOAD_ROOT = process.env.VERCEL
+  ? path.join(os.tmpdir(), "uploads")
+  : path.join(__dirname, "uploads");
+const DOCUMENT_UPLOAD_DIR = path.join(UPLOAD_ROOT, "documents");
 
 // Create the upload directory if it doesn't exist.
 fs.mkdirSync(DOCUMENT_UPLOAD_DIR, { recursive: true });
