@@ -20,8 +20,13 @@ require("dotenv").config();
 const db = require("./db");
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const multer = require("multer");
+
+const UPLOAD_ROOT = process.env.VERCEL
+  ? path.join(os.tmpdir(), "uploads")
+  : path.join(__dirname, "uploads");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -29,7 +34,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use("/uploads", express.static("uploads"));
+app.use("/uploads", express.static(UPLOAD_ROOT));
 
 const DEFAULT_NOTIFICATION_PREFERENCES = {
   studentActivity: true,
@@ -572,10 +577,6 @@ app.put(
 // STUDENT DOCUMENT UPLOAD CONFIGURATION
 // ==========================================
 
-const os = require("os");
-const UPLOAD_ROOT = process.env.VERCEL
-  ? path.join(os.tmpdir(), "uploads")
-  : path.join(__dirname, "uploads");
 const DOCUMENT_UPLOAD_DIR = path.join(UPLOAD_ROOT, "documents");
 
 // Create the upload directory if it doesn't exist.
@@ -1188,6 +1189,21 @@ app.get("/", (req, res) => {
 app.get("/api/test", (req, res) => {
   res.json({
     message: "API is working!",
+  });
+});
+
+// health check (API + database connectivity)
+app.get("/api/health", (req, res) => {
+  db.query("SELECT 1 AS ok", (err) => {
+    if (err) {
+      return res.status(500).json({
+        ok: false,
+        db: "error",
+        code: err.code || "UNKNOWN",
+        message: err.message,
+      });
+    }
+    return res.json({ ok: true, db: "connected" });
   });
 });
 

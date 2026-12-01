@@ -1,27 +1,49 @@
 const mysql = require("mysql2");
 require("dotenv").config();
 
-const db = mysql.createPool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+const connectionUri = process.env.DATABASE_URL || process.env.DB_URL;
 
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-});
+const sslConfig =
+  process.env.DB_SSL === "true"
+    ? {
+        rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED === "true",
+      }
+    : undefined;
 
-// Verify the database connection.
-db.getConnection((err, connection) => {
-  if (err) {
-    console.error("MySQL connection failed:", err);
-    return;
-  }
+const poolConfig = connectionUri
+  ? {
+      uri: connectionUri,
+      waitForConnections: true,
+      connectionLimit: process.env.VERCEL ? 3 : 10,
+      queueLimit: 0,
+      enableKeepAlive: true,
+      ...(sslConfig ? { ssl: sslConfig } : {}),
+    }
+  : {
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT) || 3306,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
+      waitForConnections: true,
+      connectionLimit: process.env.VERCEL ? 3 : 10,
+      queueLimit: 0,
+      enableKeepAlive: true,
+      ...(sslConfig ? { ssl: sslConfig } : {}),
+    };
 
-  console.log("MySQL connection pool is ready!");
+const db = mysql.createPool(poolConfig);
 
-  connection.release();
-});
+if (!process.env.VERCEL) {
+  db.getConnection((err, connection) => {
+    if (err) {
+      console.error("MySQL connection failed:", err);
+      return;
+    }
+
+    console.log("MySQL connection pool is ready!");
+    connection.release();
+  });
+}
 
 module.exports = db;
