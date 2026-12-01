@@ -21,5 +21,6 @@ coverage/
 # OS files
 .DS_Store
 Thumbs.db
+
 # Uploaded user documents
 student-dashboard-server/uploads/
