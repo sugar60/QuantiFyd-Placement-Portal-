@@ -192,46 +192,61 @@ export default function UpDocuments() {
   ).length;
 
   const fetchDocuments = useCallback(async () => {
-    setFetchError("");
+    const token = localStorage.getItem("token");
 
-    try {
-      const token = localStorage.getItem("token");
+    const request = token
+      ? fetch(`${API_BASE_URL}/api/student/documents`, {
+          method: "GET",
+          cache: "no-store",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        })
+      : Promise.reject(
+          new Error("Your session has expired. Please log in again."),
+        );
+    const response = await request;
 
-      if (!token) {
-        throw new Error("Your session has expired. Please log in again.");
-      }
+    const data = await response.json();
 
-      const response = await fetch(`${API_BASE_URL}/api/student/documents`, {
-        method: "GET",
-        cache: "no-store",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to fetch documents.");
-      }
-
-      if (!Array.isArray(data)) {
-        throw new Error("Unexpected response from the document server.");
-      }
-
-      setUploadedDocuments(data);
-    } catch (error) {
-      console.error("Fetch documents error:", error);
-      setFetchError(
-        error.message || "Unable to load your documents. Please try again.",
-      );
-    } finally {
-      setLoadingDocuments(false);
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to fetch documents.");
     }
+
+    if (!Array.isArray(data)) {
+      throw new Error("Unexpected response from the document server.");
+    }
+
+    return data;
   }, []);
 
   useEffect(() => {
-    fetchDocuments();
+    let active = true;
+
+    fetchDocuments()
+      .then((data) => {
+        if (active) {
+          setFetchError("");
+          setUploadedDocuments(data);
+        }
+      })
+      .catch((error) => {
+        console.error("Fetch documents error:", error);
+        if (active) {
+          setFetchError(
+            error.message || "Unable to load your documents. Please try again.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoadingDocuments(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
   }, [fetchDocuments]);
 
   const openUploadModal = (documentType) => {
@@ -314,7 +329,18 @@ export default function UpDocuments() {
         throw new Error(data.message || "Document upload failed.");
       }
 
-      await fetchDocuments();
+      try {
+        const documents = await fetchDocuments();
+        setFetchError("");
+        setUploadedDocuments(documents);
+      } catch (error) {
+        console.error("Fetch documents error:", error);
+        setFetchError(
+          error.message || "Unable to load your documents. Please try again.",
+        );
+      } finally {
+        setLoadingDocuments(false);
+      }
 
       setSuccessMessage(
         "Document submitted successfully! It is now awaiting review.",
@@ -346,7 +372,13 @@ export default function UpDocuments() {
 
   const getDocumentUrl = (filePath) => {
     if (!filePath) return "";
-    return `${API_BASE_URL}${filePath}`;
+
+    const normalizedPath = filePath.replace(/\\/g, "/");
+    const documentsIndex = normalizedPath.lastIndexOf("documents/");
+
+    if (documentsIndex === -1) return "";
+
+    return `${API_BASE_URL}/uploads/${normalizedPath.slice(documentsIndex)}`;
   };
 
   const cardClass = isDark

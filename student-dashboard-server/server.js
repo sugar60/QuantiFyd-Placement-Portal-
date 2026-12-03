@@ -582,6 +582,27 @@ const DOCUMENT_UPLOAD_DIR = path.join(UPLOAD_ROOT, "documents");
 // Create the upload directory if it doesn't exist.
 fs.mkdirSync(DOCUMENT_UPLOAD_DIR, { recursive: true });
 
+const resolveUploadedDocumentPath = (filePath) => {
+  if (typeof filePath !== "string") {
+    return null;
+  }
+
+  const normalizedPath = filePath.replace(/\\/g, "/");
+  const documentsIndex = normalizedPath.lastIndexOf("documents/");
+
+  if (documentsIndex === -1) {
+    return null;
+  }
+
+  const fileName = normalizedPath.slice(documentsIndex + "documents/".length);
+
+  if (!fileName || fileName.includes("/")) {
+    return null;
+  }
+
+  return path.join(DOCUMENT_UPLOAD_DIR, fileName);
+};
+
 // The only document types students can submit.
 const ALLOWED_DOCUMENT_TYPES = [
   "Recommended Course Completion Certificate",
@@ -733,7 +754,7 @@ app.post(
       }
 
       const newFilePath = path
-        .relative(__dirname, req.file.path)
+        .relative(UPLOAD_ROOT, req.file.path)
         .split(path.sep)
         .join("/");
 
@@ -842,12 +863,11 @@ app.post(
           }
 
           if (existingDocument.file_path) {
-            const oldFilePath = path.resolve(
-              __dirname,
+            const oldFilePath = resolveUploadedDocumentPath(
               existingDocument.file_path,
             );
 
-            if (oldFilePath.startsWith(DOCUMENT_UPLOAD_DIR + path.sep)) {
+            if (oldFilePath) {
               removeUploadedFile(oldFilePath);
             }
           }
@@ -3773,8 +3793,13 @@ app.get(
         });
       }
 
-      // Resolve the stored file path
-      const filePath = path.resolve(document.file_path);
+      const filePath = resolveUploadedDocumentPath(document.file_path);
+
+      if (!filePath) {
+        return res.status(404).json({
+          message: "Document file path is invalid",
+        });
+      }
 
       res.sendFile(filePath, (err) => {
         if (err) {
@@ -8128,7 +8153,13 @@ app.get(
         });
       }
 
-      const filePath = path.resolve(document.file_path);
+      const filePath = resolveUploadedDocumentPath(document.file_path);
+
+      if (!filePath) {
+        return res.status(404).json({
+          message: "Document file path is invalid",
+        });
+      }
 
       res.sendFile(filePath, (sendErr) => {
         if (sendErr) {
